@@ -40,5 +40,45 @@ class Nav {
       page: () => const BudgetsScreen(),
       binding: BudgetsControllerBinding(),
     ),
+    GetPage(
+      name: Routes.NEEDS,
+      page: () => const NeedsScreen(),
+      binding: NeedsControllerBinding(),
+    ),
+    GetPage(
+      name: Routes.INCOME,
+      page: () => const IncomeScreen(),
+      binding: IncomeControllerBinding(),
+    ),
+    GetPage(
+      name: Routes.EXPENSES,
+      page: () => const ExpensesScreen(),
+      binding: ExpensesControllerBinding(),
+    ),
+    GetPage(
+      name: Routes.STATISTIQUES,
+      page: () => StatistiquesScreen(),
+      binding: StatistiquesControllerBinding(),
+    ),
+    GetPage(
+      name: Routes.PARAMETRES,
+      page: () => const ParametresScreen(),
+      binding: ParametresControllerBinding(),
+    ),
+    GetPage(
+      name: Routes.PROFILES,
+      page: () => const ProfilesScreen(),
+      binding: ProfilesControllerBinding(),
+    ),
+    GetPage(
+      name: Routes.PROFIL,
+      page: () => const ProfilScreen(),
+      binding: ProfilControllerBinding(),
+    ),
+    GetPage(
+      name: Routes.AUTHENTIFICATION,
+      page: () => const AuthentificationScreen(),
+      binding: AuthentificationControllerBinding(),
+    ),
   ];
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:hive/hive.dart';
+import 'package:myneeds/AppTools/appColor.dart';
 import 'package:myneeds/presentation/homepage/homepage.screen.dart';
 
 
@@ -65,7 +66,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   return Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(p.icon, size: 120, color: Colors.deepOrange),
+                      Icon(p.icon, size: 120, color: AppColors.primary),
                       const SizedBox(height: 20),
                       Text(p.title,
                           style: const TextStyle(
@@ -93,7 +94,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   height: 8,
                   decoration: BoxDecoration(
                     color: _currentPage == i
-                        ? Colors.deepOrange
+                        ? AppColors.primary
                         : Colors.grey.shade400,
                     borderRadius: BorderRadius.circular(4),
                   ),

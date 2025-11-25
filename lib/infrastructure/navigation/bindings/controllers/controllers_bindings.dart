@@ -1,3 +1,11 @@
+export 'package:myneeds/infrastructure/navigation/bindings/controllers/authentification.controller.binding.dart'; 
 export 'package:myneeds/infrastructure/navigation/bindings/controllers/budgets.controller.binding.dart'; 
+export 'package:myneeds/infrastructure/navigation/bindings/controllers/expenses.controller.binding.dart'; 
 export 'package:myneeds/infrastructure/navigation/bindings/controllers/homepage.controller.binding.dart'; 
+export 'package:myneeds/infrastructure/navigation/bindings/controllers/income.controller.binding.dart'; 
+export 'package:myneeds/infrastructure/navigation/bindings/controllers/needs.controller.binding.dart'; 
 export 'package:myneeds/infrastructure/navigation/bindings/controllers/onboarding.controller.binding.dart'; 
+export 'package:myneeds/infrastructure/navigation/bindings/controllers/parametres.controller.binding.dart'; 
+export 'package:myneeds/infrastructure/navigation/bindings/controllers/profil.controller.binding.dart'; 
+export 'package:myneeds/infrastructure/navigation/bindings/controllers/profiles.controller.binding.dart'; 
+export 'package:myneeds/infrastructure/navigation/bindings/controllers/statistiques.controller.binding.dart'; 

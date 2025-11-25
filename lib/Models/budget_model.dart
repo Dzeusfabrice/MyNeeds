@@ -1,25 +1,45 @@
 import 'package:hive/hive.dart';
 
 part 'budget_model.g.dart'; // 🔥 nécessaire pour Hive
-
 @HiveType(typeId: 0)
 class Budget extends HiveObject {
   @HiveField(0)
-  double amount; // 💰 Montant total du budget
+  double amount;
 
   @HiveField(1)
-  String month; // 📅 Mois du budget (ex: "Octobre 2025")
+  double spent;
 
   @HiveField(2)
-  DateTime createdAt; // 🕒 Date de création/enregistrement du budget
+  String title;
 
   @HiveField(3)
-  String description; // Optionnel : petite note sur le budget
+  String description;
+
+  @HiveField(4)
+  DateTime startDate;
+
+  @HiveField(5)
+  DateTime endDate;
+
+  @HiveField(6)
+  String type; // "Hebdomadaire", "Mensuel", "Personnalisé"
+
+  @HiveField(7)
+  bool isArchived;
+
+  @HiveField(8)
+  DateTime createdAt;
 
   Budget({
     required this.amount,
-     this.month ="",
-    required this.createdAt,
+    this.spent = 0.0,
+    required this.title,
+    required this.startDate,
+    required this.endDate,
+    this.type = "Mensuel",
     this.description = "",
-  });
+    this.isArchived = false,
+    DateTime? createdAt,
+  }) : createdAt = createdAt ?? DateTime.now();
 }
+

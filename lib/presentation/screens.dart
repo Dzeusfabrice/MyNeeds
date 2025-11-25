@@ -1,3 +1,11 @@
+export 'package:myneeds/presentation/Authentification/authentification.screen.dart';
 export 'package:myneeds/presentation/Budgets/budgets.screen.dart';
+export 'package:myneeds/presentation/Expenses/expenses.screen.dart';
+export 'package:myneeds/presentation/Income/income.screen.dart';
+export 'package:myneeds/presentation/Needs/needs.screen.dart';
 export 'package:myneeds/presentation/Onboarding/onboarding.screen.dart';
+export 'package:myneeds/presentation/Parametres/parametres.screen.dart';
+export 'package:myneeds/presentation/Profil/profil.screen.dart';
+export 'package:myneeds/presentation/Profiles/profiles.screen.dart';
+export 'package:myneeds/presentation/Statistiques/statistiques.screen.dart';
 export 'package:myneeds/presentation/homepage/homepage.screen.dart';

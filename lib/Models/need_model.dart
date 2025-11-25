@@ -1,32 +1,31 @@
 import 'package:hive/hive.dart';
+part 'need_model.g.dart'; // 🔥 nécessaire pour Hive
 
-part 'Needs_model.g.dart';
+@HiveType(typeId: 1)
+class Need  extends HiveObject {
+  // @HiveField(0)
+  // int id;
 
-@HiveType(typeId: 0)
-class Need {
   @HiveField(0)
-  int id;
-
-  @HiveField(1)
   String title;
 
-  @HiveField(2)
+  @HiveField(1)
   String description;
 
-  @HiveField(3)
+  @HiveField(2)
   String priority; // "haute", "moyenne", "basse"
 
-  @HiveField(4)
+  @HiveField(3)
   DateTime reminderDate;
 
-  @HiveField(5)
+  @HiveField(4)
   bool isDone;
 
-  @HiveField(6)
+  @HiveField(5)
   double? costEstimated; // <-- nouveau champ
 
   Need({
-    required this.id,
+    // required this.id,
     required this.title,
     required this.description,
     required this.priority,

@@ -1,109 +1,245 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:iconsax/iconsax.dart';
 import 'package:intl/intl.dart';
+import 'package:myneeds/AppTools/appColor.dart';
+import 'package:myneeds/Models/budget_model.dart';
 import 'package:myneeds/presentation/Budgets/controllers/budgets.controller.dart';
 
-class BudgetModalForm extends StatefulWidget {
-  const BudgetModalForm({super.key});
+enum AddOrUpdate { add, update }
 
-  @override
-  State<BudgetModalForm> createState() => _BudgetModalFormState();
-}
+class BudgetModalForm extends StatelessWidget {
+  final Budget? budget;
+  final AddOrUpdate action;
 
-class _BudgetModalFormState extends State<BudgetModalForm> {
-  final BudgetsController controller = Get.put(BudgetsController());
+  const BudgetModalForm({
+    Key? key,
+    this.budget,
+    this.action = AddOrUpdate.add,
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
+    final controller = Get.find<BudgetsController>();
+
+    // Pré-remplir les champs si on édite un budget
+    if (budget != null) {
+      controller.amountController.text = budget!.amount.toString();
+      controller.descriptionController.text = budget!.description;
+    }
+
     return Padding(
       padding: EdgeInsets.only(
-        left: 20,
-        right: 20,
+        bottom: MediaQuery.of(context).viewInsets.bottom,
         top: 20,
-        bottom: MediaQuery.of(context).viewInsets.bottom + 20,
+        left: 16,
+        right: 16,
       ),
       child: Form(
-        key: controller.formKey,
-        child: Wrap(
-          runSpacing: 16,
-          children: [
-            const Center(
-              child: Text(
-                "Ajouter un Budget Mensuel",
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+        key: controller.formbudgetKey,
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              // Barre décorative
+              Container(
+                height: 5,
+                width: 60,
+                margin: const EdgeInsets.only(bottom: 20),
+                decoration: BoxDecoration(
+                  color: Colors.grey[300],
+                  borderRadius: BorderRadius.circular(10),
+                ),
               ),
-            ),
 
-            // 🟠 Montant
-            TextFormField(
-              controller: controller.amountController,
-              keyboardType: TextInputType.number,
-              decoration: const InputDecoration(
-                labelText: "Montant du budget",
-                prefixIcon: Icon(Icons.monetization_on_outlined),
-                border: OutlineInputBorder(),
+              Text(
+                action == AddOrUpdate.add
+                    ? "Créer un nouveau budget"
+                    : "Modifier le budget",
+                style: const TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 20,
+                  color: AppColors.primary,
+                ),
               ),
-              validator: (value) =>
-                  value!.isEmpty ? "Veuillez entrer un montant" : null,
-            ),
+              const SizedBox(height: 24),
 
-            // 🟠 Sélection du mois
-    //         DropdownButtonFormField<String>(
-    //          value: controller.selectedMonth.value.isNotEmpty
-    // ? controller.selectedMonth.value
-    // : "${DateTime.now().year}-${DateTime.now().month.toString().padLeft(2, '0')}",
-
-    //           decoration: const InputDecoration(
-    //             labelText: "Mois concerné",
-    //             prefixIcon: Icon(Icons.calendar_month_outlined),
-    //             border: OutlineInputBorder(),
-    //           ),
-    //           items: List.generate(12, (index) {
-    //             final date = DateTime(DateTime.now().year, index + 1);
-    //             final moisTexte =
-    //                 "${controller.moisFrancais[date.month - 1]} ${date.year}";
-    //             return DropdownMenuItem(
-    //               value: moisTexte,
-    //               child: Text(
-    //                 moisTexte.capitalizeFirst!,
-    //                 style: const TextStyle(fontSize: 16),
-    //               ),
-    //             );
-    //           }),
-    //           onChanged: (value) {
-    //             setState(() {
-    //               controller.selectedMonth.value = value ?? "";
-    //             });
-    //           },
-    //           validator: (value) => value == null || value.isEmpty
-    //               ? "Veuillez sélectionner un mois"
-    //               : null,
-    //         ),
-
-            // 🟠 Description
-            TextFormField(
-              controller: controller.descriptionController,
-              decoration: const InputDecoration(
-                labelText: "Description (optionnel)",
-                prefixIcon: Icon(Icons.note_alt_outlined),
-                border: OutlineInputBorder(),
+              // --- Champ Montant ---
+              TextFormField(
+                controller: controller.amountController,
+                decoration: InputDecoration(
+                  labelText: "Montant du budget (FCFA)",
+                  prefixIcon: const Icon(Iconsax.money),
+                  filled: true,
+                  fillColor: AppColors.primary.withValues(alpha: 0.02),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide(
+                      color: Colors.indigo.withOpacity(0.3),
+                      width: 1.2,
+                    ),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide(color: AppColors.primary, width: 2),
+                  ),
+                ),
+                keyboardType: TextInputType.number,
+                validator: (value) =>
+                    value == null || value.isEmpty ? "Entrez un montant" : null,
               ),
-              maxLines: 2,
-            ),
+              const SizedBox(height: 16),
 
-            const SizedBox(height: 20),
+              // --- Type de budget ---
+              Obx(() {
+                return DropdownButtonFormField<String>(
+                  value: controller.selectedType.value,
+                  decoration: const InputDecoration(
+                    labelText: "Type de budget",
+                    prefixIcon: Icon(Iconsax.calendar),
+                  ),
+                  items: ["Hebdomadaire", "Mensuel", "Personnalisé"]
+                      .map((e) => DropdownMenuItem(value: e, child: Text(e)))
+                      .toList(),
+                  onChanged: (v) => controller.selectedType.value = v!,
+                );
+              }),
+              const SizedBox(height: 12),
 
-            // 🟠 Bouton d’enregistrement
-            ElevatedButton.icon(
-              onPressed: controller.saveBudget,
-              icon: const Icon(Icons.save),
-              label: const Text("Enregistrer le budget"),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.orange,
-                minimumSize: const Size(double.infinity, 50),
+              // --- Dates si "Personnalisé" ---
+              Obx(() {
+                if (controller.selectedType.value != "Personnalisé") {
+                  return const SizedBox.shrink();
+                }
+
+                return Column(
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: TextButton.icon(
+                            icon: const Icon(Iconsax.calendar_1),
+                            label: Text(
+                              "Début : ${DateFormat.yMMMd('fr').format(controller.startDate.value)}",
+                            ),
+                            onPressed: () async {
+                              final picked = await showDatePicker(
+                                context: context,
+                                initialDate: controller.startDate.value,
+                                firstDate: DateTime(2024),
+                                lastDate: DateTime(2030),
+                                locale: const Locale('fr', 'FR'),
+                              );
+                              if (picked != null) {
+                                controller.startDate.value = picked;
+                              }
+                            },
+                          ),
+                        ),
+                        Expanded(
+                          child: TextButton.icon(
+                            icon: const Icon(Iconsax.calendar_edit),
+                            label: Text(
+                              "Fin : ${DateFormat.yMMMd('fr').format(controller.endDate.value)}",
+                            ),
+                            onPressed: () async {
+                              final picked = await showDatePicker(
+                                context: context,
+                                initialDate: controller.endDate.value,
+                                firstDate: controller.startDate.value,
+                                lastDate: DateTime(2030),
+                                locale: const Locale('fr', 'FR'),
+                              );
+                              if (picked != null) {
+                                controller.endDate.value = picked;
+                              }
+                            },
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+                  ],
+                );
+              }),
+
+              // --- Champ Description ---
+              TextFormField(
+                controller: controller.descriptionController,
+                decoration: InputDecoration(
+                  labelText: "Description (facultatif)",
+                  prefixIcon: const Icon(Iconsax.text),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                ),
+                maxLines: 2,
               ),
-            ),
-          ],
+              const SizedBox(height: 24),
+
+              // --- Bouton d’action ---
+              Obx(
+                () => SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton.icon(
+                    onPressed: controller.isLoading.value
+                        ? null
+                        : () {
+                            if (controller.formbudgetKey.currentState!.validate()) {
+                              if (action == AddOrUpdate.add) {
+                                controller.saveBudget();
+                              } else {
+                                final newAmount = double.parse(
+                                  controller.amountController.text,
+                                );
+                                final newDesc =
+                                    controller.descriptionController.text;
+                                controller.editBudget(
+                                  budget!,
+                                  newAmount,
+                                  newDesc,
+                                );
+                              }
+                            }
+                          },
+                    icon: controller.isLoading.value
+                        ? const SizedBox(
+                            width: 20,
+                            height: 20,
+                            child: CircularProgressIndicator(
+                              color: Colors.white,
+                              strokeWidth: 2,
+                            ),
+                          )
+                        : const Icon(Iconsax.save_2, color: Colors.white),
+                    label: Text(
+                      controller.isLoading.value
+                          ? "En cours..."
+                          : (action == AddOrUpdate.add
+                              ? "Enregistrer"
+                              : "Mettre à jour"),
+                      style: const TextStyle(
+                        fontSize: 16,
+                        color: AppColors.white,
+                      ),
+                    ),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppColors.primary,
+                      padding: const EdgeInsets.symmetric(vertical: 16),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                      elevation: 5,
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 10),
+            ],
+          ),
         ),
       ),
     );

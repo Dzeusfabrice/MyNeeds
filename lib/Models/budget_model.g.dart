@@ -8,7 +8,7 @@ part of 'budget_model.dart';
 
 class BudgetAdapter extends TypeAdapter<Budget> {
   @override
-  final int typeId = 1;
+  final int typeId = 0;
 
   @override
   Budget read(BinaryReader reader) {
@@ -18,24 +18,39 @@ class BudgetAdapter extends TypeAdapter<Budget> {
     };
     return Budget(
       amount: fields[0] as double,
-      month: fields[1] as String,
-      createdAt: fields[2] as DateTime,
+      spent: fields[1] as double,
+      title: fields[2] as String,
+      startDate: fields[4] as DateTime,
+      endDate: fields[5] as DateTime,
+      type: fields[6] as String,
       description: fields[3] as String,
+      isArchived: fields[7] as bool,
+      createdAt: fields[8] as DateTime?,
     );
   }
 
   @override
   void write(BinaryWriter writer, Budget obj) {
     writer
-      ..writeByte(4)
+      ..writeByte(9)
       ..writeByte(0)
       ..write(obj.amount)
       ..writeByte(1)
-      ..write(obj.month)
+      ..write(obj.spent)
       ..writeByte(2)
-      ..write(obj.createdAt)
+      ..write(obj.title)
       ..writeByte(3)
-      ..write(obj.description);
+      ..write(obj.description)
+      ..writeByte(4)
+      ..write(obj.startDate)
+      ..writeByte(5)
+      ..write(obj.endDate)
+      ..writeByte(6)
+      ..write(obj.type)
+      ..writeByte(7)
+      ..write(obj.isArchived)
+      ..writeByte(8)
+      ..write(obj.createdAt);
   }
 
   @override
